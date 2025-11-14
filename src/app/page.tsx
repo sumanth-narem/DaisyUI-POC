@@ -1,65 +1,82 @@
-import Image from "next/image";
+"use client"
 
-export default function Home() {
+import { IconButton } from '@/components/ui/Button'
+import Input from '@/components/ui/Input'
+import Image from 'next/image'
+import Link from 'next/link'
+import React from 'react'
+
+function page() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <>
+      <div className='h-screen w-screen flex-center' style={
+        {
+          background: `url(Mesh.png)`,
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+          backgroundAttachment: "fixed",
+          backgroundSize: "cover"
+        }
+      }>
+        <div className='bg-base-100 py-12 px-16 rounded-[20px] flex-center max-w-[628px] w-full'
+          style={{
+            boxShadow:
+              "0 0 0 1px rgba(0, 0, 0, 0.08), 0 1px 1px 0 rgba(0, 0, 0, 0.10), 0 2px 2px 0 rgba(0, 0, 0, 0.05), 0 2px 6px 0 rgba(0, 0, 0, 0.04)"
+          }}
+        >
+          <div className='flex-center'>
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              alt='Rever'
+              src="/ReverLogo.svg"
+              width="102"
+              height="32"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <h1 className='font-subheading my-12'>Sign in to your account</h1>
+          </div>
+          <form className='w-full flex-center'>
+            <Input
+              disable={false}
+              icon_position='no icon'
+              icon_type='no icon'
+              input_style='primary'
+              input_type='email'
+              label='Email'
+              className='w-full'
+            />
+            <Input
+              disable={false}
+              icon_position='right'
+              icon_type='eye'
+              input_style='primary'
+              input_type='password'
+              label='Password'
+              className='w-full mt-4'
+            />
+            <div className='w-full'>
+              <Link href={"/"} className='green-hyperlink text-2xs'>Forgot password?</Link>
+            </div>
+          </form>
+          <div className='mt-6 mb-7 w-full flex-center gap-2'>
+            <IconButton
+              name="Sign in"
+              type='submit'
+              button_type='primary'
+            />
+            <div className='divider text-2xs text-(--color-secondary-800)'>Or</div>
+            <IconButton
+              name="Sign in using OTP"
+              type='submit'
+              button_type='secondary'
+            />
+          </div>
+          <div className='flex-center gap-9'>
+            <p className='font-medium text-sm'>Don’t have an account? <Link href="/" className='green-hyperlink'>Sign up</Link></p>
+            <p className='text-center text-2xs font-medium'>By continuing, you acknowledge that you understand and agree to the <Link href="/" className='neutral-hyperlink'>Terms of Service</Link>, <Link href="/" className='neutral-hyperlink'>EULA</Link>, and <Link href="/" className='neutral-hyperlink'>Privacy Policy</Link>.</p>
+          </div>
         </div>
-      </main>
-    </div>
-  );
+      </div >
+    </>
+  )
 }
+
+export default page
